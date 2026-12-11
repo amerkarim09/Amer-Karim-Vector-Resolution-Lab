@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Vector Resolution Lab</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:120px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:46%}
+.err{color:#ff8a8a}
+.big{font-size:19px;font-weight:600}
+canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;border-radius:10px;display:block;margin-top:12px}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vector Resolution Lab</h1>
+  <p>Split a force into its components, add forces up to a single resultant, find the equilibrant, and see the drawing. Angles are measured from the positive x-axis, anticlockwise, in degrees. Built by Amer Karim for Thanawiya mechanics.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. One force: components</h2>
+    <div class="row">
+      <label>Magnitude F (N)<input id="f1" type="number" step="any" value="10"></label>
+      <label>Angle (degrees)<input id="t1" type="number" step="any" value="30"></label>
+      <button id="btnOne">Resolve</button>
+    </div>
+    <div class="out" id="outOne"></div>
+  </section>
+  <section class="card">
+    <h2>2. Two forces: resultant and equilibrant</h2>
+    <div class="row">
+      <label>F1 (N)<input id="fa" type="number" step="any" value="3"></label>
+      <label>Angle 1<input id="ta" type="number" step="any" value="0"></label>
+      <label>F2 (N)<input id="fb" type="number" step="any" value="4"></label>
+      <label>Angle 2<input id="tb" type="number" step="any" value="90"></label>
+      <button id="btnTwo">Add them</button>
+    </div>
+    <div class="out" id="outTwo"></div>
+    <canvas id="cv" width="840" height="360"></canvas>
+  </section>
+  <section class="card">
+    <h2>3. Along axes turned by an angle</h2>
+    <p class="hint">The same force resolved along a pair of perpendicular directions rotated by the angle you give, which is how a force on a slope is handled.</p>
+    <div class="row">
+      <label>Force (N)<input id="f3" type="number" step="any" value="10"></label>
+      <label>Force angle<input id="t3" type="number" step="any" value="30"></label>
+      <label>Axes turned by<input id="p3" type="number" step="any" value="30"></label>
+      <button id="btnAxes">Resolve</button>
+    </div>
+    <div class="out" id="outAxes"></div>
+  </section>
+</main>
+<footer>Amer Karim · vector resolution · the resultant keeps its quadrant, so the angle is 0 to 360.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+function table(el, rows){ var h = '<table>'; for (var i = 0; i < rows.length; i++) h += '<tr><td>' + rows[i][0] + '</td><td>' + rows[i][1] + '</td></tr>'; el.innerHTML = h + '</table>'; }
+function f2(v){ return VecLib.fmt(v, 3); }
+$('btnOne').onclick = function(){
+  var c = VecLib.components(Number($('f1').value), Number($('t1').value));
+  if (!c.ok) { fail($('outOne'), c.reason); return; }
+  table($('outOne'), [
+    ['F cos(theta), along x', '<span class="big">' + f2(c.fx) + ' N</span>'],
+    ['F sin(theta), along y', '<span class="big">' + f2(c.fy) + ' N</span>'],
+    ['Check', 'sqrt of the squares = ' + f2(Math.sqrt(c.fx * c.fx + c.fy * c.fy)) + ' N, the force you started with']
+  ]);
+};
+$('btnTwo').onclick = function(){
+  var a = { F: Number($('fa').value), theta: Number($('ta').value) };
+  var b = { F: Number($('fb').value), theta: Number($('tb').value) };
+  var r = VecLib.resultant([a, b]);
+  if (!r.ok) { fail($('outTwo'), r.reason); return; }
+  var e = VecLib.equilibrant([a, b]);
+  table($('outTwo'), [
+    ['Sum of x components', f2(r.fx) + ' N'],
+    ['Sum of y components', f2(r.fy) + ' N'],
+    ['Resultant', '<span class="big">' + f2(r.magnitude) + ' N at ' + (r.angle === null ? '—' : f2(r.angle) + '°') + '</span>'],
+    ['Equilibrant', e.theta === null ? '—' : f2(e.F) + ' N at ' + f2(e.theta) + '° (opposite the resultant)']
+  ]);
+  var cv = $('cv'), ctx = cv.getContext && cv.getContext('2d');
+  if (!ctx) return;
+  var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, scale = Math.min(W, H) / 2 / Math.max(1, Math.max(Math.abs(a.F), Math.abs(b.F), r.magnitude) * 1.2);
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = '#2a2f3d'; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+  function arrow(F, th, color, label) {
+    var t = th * Math.PI / 180, x = cx + F * Math.cos(t) * scale, y = cy - F * Math.sin(t) * scale;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '13px system-ui'; ctx.fillText(label, x + 6, y - 6);
+  }
+  arrow(a.F, a.theta, '#4da3ff', 'F1');
+  arrow(b.F, b.theta, '#4ade80', 'F2');
+  if (r.magnitude > 0) arrow(r.magnitude, r.angle, '#ffd166', 'R');
+};
+$('btnAxes').onclick = function(){
+  var a = VecLib.alongAxes(Number($('f3').value), Number($('t3').value), Number($('p3').value));
+  if (!a.ok) { fail($('outAxes'), a.reason); return; }
+  table($('outAxes'), [
+    ['Along the turned axis', '<span class="big">' + f2(a.along) + ' N</span>'],
+    ['Perpendicular to it', '<span class="big">' + f2(a.across) + ' N</span>'],
+    ['Check', 'the two components square and add to the force squared']
+  ]);
+};
+$('btnOne').onclick(); $('btnTwo').onclick(); $('btnAxes').onclick();
+</script>
+</body>
+</html>
