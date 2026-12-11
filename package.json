@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-vector-resolution-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vector resolution: components of a force, resultant and equilibrant, and resolution along turned axes, by Amer Karim",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
