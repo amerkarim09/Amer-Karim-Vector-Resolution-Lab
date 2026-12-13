@@ -10,19 +10,19 @@
 
   // A force of magnitude F at angle theta from the positive x-axis, in degrees.
   function components(F, theta) {
-    if (!fin(F)) return { ok: false, reason: 'The magnitude must be a number.' };
-    if (!fin(theta)) return { ok: false, reason: 'The angle must be a number of degrees.' };
+    if (!fin(F)) return { ok: false, reason: 'المقدار يجب أن يكون رقمًا.' };
+    if (!fin(theta)) return { ok: false, reason: 'الزاوية يجب أن تكون عددًا من الدرجات.' };
     var t = theta * D2R;
     return { ok: true, F: F, theta: theta, fx: clean(F * Math.cos(t)), fy: clean(F * Math.sin(t)) };
   }
 
   // Add up a list of forces given as {F, theta}.
   function resultant(list) {
-    if (!list || !list.length) return { ok: false, reason: 'Give at least one force.' };
+    if (!list || !list.length) return { ok: false, reason: 'أعط قوة واحدة على الأقل.' };
     var fx = 0, fy = 0, i;
     for (i = 0; i < list.length; i++) {
       var c = components(list[i].F, list[i].theta);
-      if (!c.ok) return { ok: false, reason: 'Force ' + (i + 1) + ': ' + c.reason };
+      if (!c.ok) return { ok: false, reason: 'القوة ' + (i + 1) + ': ' + c.reason };
       fx += c.fx; fy += c.fy;
     }
     var mag = Math.sqrt(fx * fx + fy * fy);
@@ -42,7 +42,7 @@
   function alongAxes(F, theta, phi) {
     var c = components(F, theta);
     if (!c.ok) return c;
-    if (!fin(phi)) return { ok: false, reason: 'The rotation must be a number of degrees.' };
+    if (!fin(phi)) return { ok: false, reason: 'زاوية ميل المحورين يجب أن تكون عددًا من الدرجات.' };
     var p = phi * D2R;
     var along = c.fx * Math.cos(p) + c.fy * Math.sin(p);
     var across = -c.fx * Math.sin(p) + c.fy * Math.cos(p);
@@ -53,10 +53,10 @@
   function angleWith(F, theta, dir) {
     var c = components(F, theta);
     if (!c.ok) return c;
-    if (!fin(dir)) return { ok: false, reason: 'The direction must be a number of degrees.' };
+    if (!fin(dir)) return { ok: false, reason: 'الاتجاه يجب أن يكون عددًا من الدرجات.' };
     var d = dir * D2R, dot = c.fx * Math.cos(d) + c.fy * Math.sin(d);
     var mag = Math.sqrt(c.fx * c.fx + c.fy * c.fy);
-    if (mag === 0) return { ok: false, reason: 'A force of zero has no direction.' };
+    if (mag === 0) return { ok: false, reason: 'القوة الصفرية ليس لها اتجاه.' };
     var cosang = Math.max(-1, Math.min(1, dot / mag));
     return { ok: true, angle: Math.acos(cosang) / D2R };
   }

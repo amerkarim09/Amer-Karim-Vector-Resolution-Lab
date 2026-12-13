@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Vector Resolution Lab</title>
+<title>عامر كريم — معمل تحليل المتجهات | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,Tahoma,sans-serif}
 header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
 h1{font-size:22px;margin:0 0 6px}
 header p{color:var(--dim);margin:0;font-size:14px}
@@ -17,58 +17,60 @@ main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
 .hint{color:var(--dim);font-size:13px;margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
-input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:120px}
-button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+input{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:120px;direction:ltr;text-align:left;font-family:inherit}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-family:inherit}
 .out{margin-top:12px;font-size:15px}
 .out table{border-collapse:collapse;width:100%}
 .out td{padding:5px 8px;border-bottom:1px solid var(--line)}
 .out td:first-child{color:var(--dim);width:46%}
+.out td:last-child{direction:ltr;text-align:right}
 .err{color:#ff8a8a}
 .big{font-size:19px;font-weight:600}
 canvas{width:100%;max-width:840px;background:#0d1017;border:1px solid #2a2f3d;border-radius:10px;display:block;margin-top:12px}
 footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+.ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
 <header>
-  <h1>Vector Resolution Lab</h1>
-  <p>Split a force into its components, add forces up to a single resultant, find the equilibrant, and see the drawing. Angles are measured from the positive x-axis, anticlockwise, in degrees. Built by Amer Karim for Thanawiya mechanics.</p>
+  <h1>معمل تحليل المتجهات</h1>
+  <p>حلّل قوة إلى مركبتيها، واجمع قوى في محصلة واحدة، وأوجد القوة الموازنة، وشاهد الرسم. الزوايا تُقاس من المحور <span class="ltr">x</span> الموجب عكس اتجاه عقارب الساعة بالدرجات. إعداد المهندس عامر كريم لميكانيكا الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. One force: components</h2>
+    <h2>١. قوة واحدة: المركبتان</h2>
     <div class="row">
-      <label>Magnitude F (N)<input id="f1" type="number" step="any" value="10"></label>
-      <label>Angle (degrees)<input id="t1" type="number" step="any" value="30"></label>
-      <button id="btnOne">Resolve</button>
+      <label>المقدار <span class="ltr">F (N)</span><input id="f1" type="number" step="any" value="10"></label>
+      <label>الزاوية (درجات)<input id="t1" type="number" step="any" value="30"></label>
+      <button id="btnOne">حلّل</button>
     </div>
     <div class="out" id="outOne"></div>
   </section>
   <section class="card">
-    <h2>2. Two forces: resultant and equilibrant</h2>
+    <h2>٢. قوتان: المحصلة والموازنة</h2>
     <div class="row">
-      <label>F1 (N)<input id="fa" type="number" step="any" value="3"></label>
-      <label>Angle 1<input id="ta" type="number" step="any" value="0"></label>
-      <label>F2 (N)<input id="fb" type="number" step="any" value="4"></label>
-      <label>Angle 2<input id="tb" type="number" step="any" value="90"></label>
-      <button id="btnTwo">Add them</button>
+      <label><span class="ltr">F1 (N)</span><input id="fa" type="number" step="any" value="3"></label>
+      <label>الزاوية ١<input id="ta" type="number" step="any" value="0"></label>
+      <label><span class="ltr">F2 (N)</span><input id="fb" type="number" step="any" value="4"></label>
+      <label>الزاوية ٢<input id="tb" type="number" step="any" value="90"></label>
+      <button id="btnTwo">اجمعهما</button>
     </div>
     <div class="out" id="outTwo"></div>
     <canvas id="cv" width="840" height="360"></canvas>
   </section>
   <section class="card">
-    <h2>3. Along axes turned by an angle</h2>
-    <p class="hint">The same force resolved along a pair of perpendicular directions rotated by the angle you give, which is how a force on a slope is handled.</p>
+    <h2>٣. على محورين مائلين بزاوية</h2>
+    <p class="hint">القوة نفسها محللة على اتجاهين متعامدين مائلين بالزاوية التي تعطيها، وهكذا تُعالج قوة على سطح مائل.</p>
     <div class="row">
-      <label>Force (N)<input id="f3" type="number" step="any" value="10"></label>
-      <label>Force angle<input id="t3" type="number" step="any" value="30"></label>
-      <label>Axes turned by<input id="p3" type="number" step="any" value="30"></label>
-      <button id="btnAxes">Resolve</button>
+      <label>القوة <span class="ltr">(N)</span><input id="f3" type="number" step="any" value="10"></label>
+      <label>زاوية القوة<input id="t3" type="number" step="any" value="30"></label>
+      <label>ميل المحورين<input id="p3" type="number" step="any" value="30"></label>
+      <button id="btnAxes">حلّل</button>
     </div>
     <div class="out" id="outAxes"></div>
   </section>
 </main>
-<footer>Amer Karim · vector resolution · the resultant keeps its quadrant, so the angle is 0 to 360.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · تحليل المتجهات · المحصلة تحتفظ بربعها، فالزاوية من 0 إلى 360.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -79,9 +81,9 @@ $('btnOne').onclick = function(){
   var c = VecLib.components(Number($('f1').value), Number($('t1').value));
   if (!c.ok) { fail($('outOne'), c.reason); return; }
   table($('outOne'), [
-    ['F cos(theta), along x', '<span class="big">' + f2(c.fx) + ' N</span>'],
-    ['F sin(theta), along y', '<span class="big">' + f2(c.fy) + ' N</span>'],
-    ['Check', 'sqrt of the squares = ' + f2(Math.sqrt(c.fx * c.fx + c.fy * c.fy)) + ' N, the force you started with']
+    ['المركبة <span class="ltr">F cos θ</span> على المحور <span class="ltr">x</span>', '<span class="big">' + f2(c.fx) + ' N</span>'],
+    ['المركبة <span class="ltr">F sin θ</span> على المحور <span class="ltr">y</span>', '<span class="big">' + f2(c.fy) + ' N</span>'],
+    ['التحقق', 'الجذر التربيعي لمجموع المربعين = ' + f2(Math.sqrt(c.fx * c.fx + c.fy * c.fy)) + ' N، أي القوة التي بدأت بها']
   ]);
 };
 $('btnTwo').onclick = function(){
@@ -91,10 +93,10 @@ $('btnTwo').onclick = function(){
   if (!r.ok) { fail($('outTwo'), r.reason); return; }
   var e = VecLib.equilibrant([a, b]);
   table($('outTwo'), [
-    ['Sum of x components', f2(r.fx) + ' N'],
-    ['Sum of y components', f2(r.fy) + ' N'],
-    ['Resultant', '<span class="big">' + f2(r.magnitude) + ' N at ' + (r.angle === null ? '—' : f2(r.angle) + '°') + '</span>'],
-    ['Equilibrant', e.theta === null ? '—' : f2(e.F) + ' N at ' + f2(e.theta) + '° (opposite the resultant)']
+    ['مجموع المركبات على <span class="ltr">x</span>', f2(r.fx) + ' N'],
+    ['مجموع المركبات على <span class="ltr">y</span>', f2(r.fy) + ' N'],
+    ['المحصلة', '<span class="big">' + f2(r.magnitude) + ' N عند ' + (r.angle === null ? '—' : f2(r.angle) + '°') + '</span>'],
+    ['القوة الموازنة', e.theta === null ? '—' : f2(e.F) + ' N عند ' + f2(e.theta) + '° (عكس المحصلة)']
   ]);
   var cv = $('cv'), ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
@@ -116,9 +118,9 @@ $('btnAxes').onclick = function(){
   var a = VecLib.alongAxes(Number($('f3').value), Number($('t3').value), Number($('p3').value));
   if (!a.ok) { fail($('outAxes'), a.reason); return; }
   table($('outAxes'), [
-    ['Along the turned axis', '<span class="big">' + f2(a.along) + ' N</span>'],
-    ['Perpendicular to it', '<span class="big">' + f2(a.across) + ' N</span>'],
-    ['Check', 'the two components square and add to the force squared']
+    ['على المحور المائل', '<span class="big">' + f2(a.along) + ' N</span>'],
+    ['عموديًا عليه', '<span class="big">' + f2(a.across) + ' N</span>'],
+    ['التحقق', 'المركبتان مربعتان ومجموعهما يساوي مربع القوة']
   ]);
 };
 $('btnOne').onclick(); $('btnTwo').onclick(); $('btnAxes').onclick();

@@ -65,7 +65,7 @@ test("the angle between a force and a direction", () => {
 test("the refusals in the sums", () => {
   assert.equal(V.resultant([]).ok, false);
   assert.equal(V.resultant([{ F: 1, theta: 0 }, { F: NaN, theta: 0 }]).ok, false);
-  assert.match(V.resultant([{ F: 1, theta: 0 }, { F: NaN, theta: 0 }]).reason, /Force 2/);
+  assert.match(V.resultant([{ F: 1, theta: 0 }, { F: NaN, theta: 0 }]).reason, /القوة 2/);
 });
 
 test("the page loads the same library the tests run", () => {

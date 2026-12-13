@@ -6,6 +6,9 @@ losing the quadrant, and finding the equilibrant.
 
 Live page: <https://amerkarim09.github.io/Amer-Karim-Vector-Resolution-Lab/>
 
+The page is Arabic throughout: heading, labels, card captions, the checks and every refusal message.
+Only the quantity symbols, the equations and the units stay Latin, inside left-to-right spans.
+
 ## What it does
 
 - **One force**: F cos θ along x and F sin θ along y, with a check that the two
